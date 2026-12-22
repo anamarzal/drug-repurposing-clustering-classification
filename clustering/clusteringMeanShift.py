@@ -1,3 +1,9 @@
+from pathlib import Path
+ROOT = Path(__file__).resolve().parents[1]
+DB = ROOT / 'database'
+RES = ROOT / 'results'
+RES.mkdir(exist_ok=True)
+
 
 import pandas as pd
 import numpy as np
@@ -5,7 +11,7 @@ from sklearn.cluster import MeanShift
 from sklearn.metrics import silhouette_score, davies_bouldin_score
 
 #Cargar los datos preparados
-df = pd.read_excel("farmacos_preparadosCOMPROBACION.xlsx")
+df = pd.read_excel(DB / "farmacos_preparadosCOMPROBACION.xlsx")
 
 #Eliminar las columnas 'ChEMBL ID' y las columnas de indicaciones
 columns_to_drop = ['ChEMBL ID', 'Indicacion1', 'Indicacion2', 'Indicacion3', 'Indicacion4', 'Indicacion5', 'Indicacion6', 'Indicacion7']
@@ -97,18 +103,17 @@ print("\nPrimeras filas del DataFrame con resultados MeanShift:")
 print(df.head())
 
 #Guardar los resultados en un archivo Excel
-df.to_excel("farmacos_clusterizados_meanshift_CON_F.xlsx", index=False)
+df.to_excel(RES / "farmacos_clusterizados_meanshift_CON_F.xlsx", index=False)
 
 
 
-'''
 import pandas as pd
 import numpy as np
 from sklearn.cluster import MeanShift
 from sklearn.metrics import silhouette_score, davies_bouldin_score
 
 #Cargar los datos preparados
-df = pd.read_excel("farmacos_preparadosCOMPROBACION.xlsx")
+df = pd.read_excel(DB / "farmacos_preparadosCOMPROBACION.xlsx")
 
 #Eliminar las columnas 'ChEMBL ID' y las columnas de indicaciones
 columns_to_drop = ['ChEMBL ID', 'Indicacion1', 'Indicacion2', 'Indicacion3', 'Indicacion4', 'Indicacion5', 'Indicacion6', 'Indicacion7', 'Fingerprint Vector']
@@ -187,6 +192,5 @@ print("\nPrimeras filas del DataFrame con resultados MeanShift:")
 print(df.head())
 
 #Guardar los resultados en un archivo Excel
-df.to_excel("farmacos_clusterizados_meanshift_SIN_F.xlsx", index=False)
-'''
+df.to_excel(RES / "farmacos_clusterizados_meanshift_SIN_F.xlsx", index=False)
 

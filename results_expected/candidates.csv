@@ -1,0 +1,17 @@
+algorithm,cluster,predicted_indication,ChEMBL ID,name,original_indications,probability
+GMM,0,Antibacterial,CHEMBL2103764,CEFETAMET,Antibacterial (veterinary),0.94
+GMM,0,Antibacterial,CHEMBL158,AZTREONAM,Antimicrobial,0.68
+GMM,0,Antibacterial,CHEMBL2104538,APAXIFYLLINE,Selective Adenosine A1 Antagonist,0.55
+GMM,0,Antibacterial,CHEMBL356323,CIPAMFYLLINE,Antiviral,0.52
+GMM,1,Antibacterial,CHEMBL1200523,CEFAZOLIN SODIUM,Antibacterial (systemic),0.67
+GMM,1,Antibacterial,CHEMBL272080,ISEPAMICIN,Antibacterial (aminoglycoside),0.66
+GMM,1,Antibacterial,CHEMBL1908333,TILMICOSIN,Antibacterial (veterinary),0.56
+GMM,1,Antibacterial,CHEMBL444633,RIFABUTIN,Antibacterial (antimycobacterial),0.54
+K-Means,0,Antibacterial,CHEMBL1901349,CALCIUM PANTOTHENATE,Vitamin (enzyme co-factor),0.59
+K-Means,1,Antibacterial,CHEMBL1908333,TILMICOSIN,Antibacterial (veterinary),0.78
+K-Means,1,Antibacterial,CHEMBL502620,ACLARUBICIN,Antineoplastic,0.53
+K-Means,1,Antibacterial,CHEMBL1201039,BENZTHIAZIDE,Antihypertensive; Diuretic,0.52
+Mean-Shift,0,Antibacterial,CHEMBL439,SULFADIAZINE,"Anti-Infective, Topical,Antibacterial",0.59
+Mean-Shift,0,Antibacterial,CHEMBL1234391,MENOGARIL,Antineoplastic,0.56
+Mean-Shift,0,Antihypertensive,CHEMBL1200323,LABETALOL HYDROCHLORIDE,Anti-Adrenergic (beta-receptor); Anti-Adrenergic (alpha-receptor),0.73
+Mean-Shift,0,Antineoplastic,CHEMBL2105537,STEFFIMYCIN,Antiviral; Antibacterial,0.57

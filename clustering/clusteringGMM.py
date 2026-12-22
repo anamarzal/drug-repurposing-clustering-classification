@@ -1,3 +1,9 @@
+from pathlib import Path
+ROOT = Path(__file__).resolve().parents[1]
+DB = ROOT / 'database'
+RES = ROOT / 'results'
+RES.mkdir(exist_ok=True)
+
 
 import pandas as pd
 import numpy as np
@@ -7,7 +13,7 @@ import matplotlib.pyplot as plt
 from sklearn.decomposition import PCA
 
 #Cargar los datos preparados
-df = pd.read_excel("farmacos_preparadosCOMPROBACION.xlsx")
+df = pd.read_excel(DB / "farmacos_preparadosCOMPROBACION.xlsx")
 
 #Eliminar las columnas 'ChEMBL ID' y las columnas de indicaciones
 columns_to_drop = ['ChEMBL ID', 'Indicacion1', 'Indicacion2', 'Indicacion3', 'Indicacion4', 'Indicacion5', 'Indicacion6', 'Indicacion7']
@@ -92,7 +98,7 @@ final_gmm = GaussianMixture(n_components=optimal_n_components, random_state=42)
 df['GMM_Cluster'] = final_gmm.fit_predict(final_data)
 
 #Guardar los resultados en un archivo Excel
-df.to_excel("farmacos_clusterizados_gmm_CON_F.xlsx", index=False)
+df.to_excel(RES / "farmacos_clusterizados_gmm_CON_F.xlsx", index=False)
 
 #Visualizar la cantidad de elementos por cluster
 print("\nDistribución de los clusters GMM:")
@@ -119,7 +125,6 @@ print(df.head())
 
 
 
-'''
 import pandas as pd
 import numpy as np
 from sklearn.mixture import GaussianMixture
@@ -128,7 +133,7 @@ import matplotlib.pyplot as plt
 from sklearn.decomposition import PCA
 
 #Cargar los datos preparados
-df = pd.read_excel("farmacos_preparadosCOMPROBACION.xlsx")
+df = pd.read_excel(DB / "farmacos_preparadosCOMPROBACION.xlsx")
 
 #Eliminar las columnas 'ChEMBL ID' y las columnas de indicaciones
 columns_to_drop = ['ChEMBL ID', 'Indicacion1', 'Indicacion2', 'Indicacion3', 'Indicacion4', 'Indicacion5', 'Indicacion6', 'Indicacion7', 'Fingerprint Vector']
@@ -195,20 +200,21 @@ print("Mejor número de componentes según Davies-Bouldin Score:", best_n_compon
 
 #Usar el número óptimo de componentes (según las métricas AIC, BIC, Silhouette o Davies-Bouldin)
 # Aquí se puede elegir el mejor según cualquiera de las métricas. Ejemplo usando AIC:
-#optimal_n_components = best_n_components_silhouette # O puedes elegir cualquier otro basado en tu preferencia de métrica.
-optimal_n_components = best_n_components_davies_bouldin
+# The article uses the number of components with the best Silhouette score (2 components, Table 1).
+optimal_n_components = best_n_components_silhouette
+#optimal_n_components = best_n_components_davies_bouldin  # would give 3 components
 
 final_gmm = GaussianMixture(n_components=optimal_n_components, random_state=42)
 df['GMM_Cluster'] = final_gmm.fit_predict(final_data)
 
 #Guardar los resultados en un archivo Excel
-df.to_excel("farmacos_clusterizados_gmm_SIN_F_d.xlsx", index=False)
+df.to_excel(RES / "farmacos_clusterizados_gmm_SIN_F.xlsx", index=False)
 
 #Visualizar la cantidad de elementos por cluster
 print("\nDistribución de los clusters GMM:")
 print(df['GMM_Cluster'].value_counts())
 
- Visualizar los clusters con PCA para ver la separación
+#Visualizar los clusters con PCA para ver la separación
 pca = PCA(n_components=2)
 features_2d = pca.fit_transform(final_data)
 
@@ -224,5 +230,4 @@ plt.show()
 #Mostrar las primeras filas para verificar
 print("\nPrimeras filas del DataFrame con resultados GMM:")
 print(df.head())
-'''
 

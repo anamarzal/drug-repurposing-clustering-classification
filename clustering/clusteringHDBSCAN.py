@@ -1,11 +1,16 @@
-'''
+from pathlib import Path
+ROOT = Path(__file__).resolve().parents[1]
+DB = ROOT / 'database'
+RES = ROOT / 'results'
+RES.mkdir(exist_ok=True)
+
 import pandas as pd
 import numpy as np
 from sklearn.cluster import DBSCAN
 from sklearn.metrics import silhouette_score, davies_bouldin_score
 
 #Cargar los datos preparados
-df = pd.read_excel("farmacos_preparadosCOMPROBACION.xlsx")
+df = pd.read_excel(DB / "farmacos_preparadosCOMPROBACION.xlsx")
 
 #Eliminar las columnas 'ChEMBL ID' y las columnas de indicaciones
 columns_to_drop = ['ChEMBL ID', 'Indicacion1', 'Indicacion2', 'Indicacion3', 'Indicacion4', 'Indicacion5', 'Indicacion6', 'Indicacion7']
@@ -68,7 +73,7 @@ best_model.fit(final_data)
 df['DBSCAN_Cluster'] = best_model.labels_
 
 #Guardar los resultados en un archivo Excel
-df.to_excel("farmacos_clusterizados_dbscan_CON_F.xlsx", index=False)
+df.to_excel(RES / "farmacos_clusterizados_dbscan_CON_F.xlsx", index=False)
 
 #Visualizar la cantidad de elementos por cluster
 print("\nDistribución de los clusters DBSCAN:")
@@ -77,7 +82,6 @@ print(df['DBSCAN_Cluster'].value_counts())
 # Mostrar las primeras filas para verificar
 print("\nPrimeras filas del DataFrame con resultados DBSCAN:")
 print(df.head())
-'''
 
 
 import pandas as pd
@@ -86,7 +90,7 @@ from sklearn.cluster import DBSCAN
 from sklearn.metrics import silhouette_score, davies_bouldin_score
 
 #Cargar los datos preparados
-df = pd.read_excel("farmacos_preparadosCOMPROBACION.xlsx")
+df = pd.read_excel(DB / "farmacos_preparadosCOMPROBACION.xlsx")
 
 #Eliminar las columnas 'ChEMBL ID', las columnas de indicaciones y la columna 'Fingerprint Vector'
 columns_to_drop = ['ChEMBL ID', 'Indicacion1', 'Indicacion2', 'Indicacion3', 'Indicacion4', 'Indicacion5', 'Indicacion6', 'Indicacion7', 'Fingerprint Vector']
@@ -137,7 +141,7 @@ best_model.fit(final_data)
 df['DBSCAN_Cluster'] = best_model.labels_
 
 #Guardar los resultados en un archivo Excel
-df.to_excel("farmacos_clusterizados_dbscan_SIN_F.xlsx", index=False)
+df.to_excel(RES / "farmacos_clusterizados_dbscan_SIN_F.xlsx", index=False)
 
 #  Visualizar la cantidad de elementos por cluster
 print("\nDistribución de los clusters DBSCAN:")

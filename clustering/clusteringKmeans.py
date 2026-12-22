@@ -1,3 +1,9 @@
+from pathlib import Path
+ROOT = Path(__file__).resolve().parents[1]
+DB = ROOT / 'database'
+RES = ROOT / 'results'
+RES.mkdir(exist_ok=True)
+
 
 import pandas as pd
 import numpy as np
@@ -7,7 +13,7 @@ from sklearn.metrics import silhouette_score, davies_bouldin_score
 from sklearn.decomposition import PCA
 
 # Cargar los datos preparados
-df = pd.read_excel("farmacos_preparadosCOMPROBACION.xlsx")
+df = pd.read_excel(DB / "farmacos_preparadosCOMPROBACION.xlsx")
 
 #Eliminar las columnas 'ChEMBL ID' y las columnas de indicaciones
 columns_to_drop = ['ChEMBL ID', 'Indicacion1', 'Indicacion2', 'Indicacion3', 'Indicacion4', 'Indicacion5', 'Indicacion6', 'Indicacion7']
@@ -43,7 +49,7 @@ for k in k_values:
     metrics[k] = {"Silhouette Score": silhouette, "Davies-Bouldin Score": davies_bouldin}
 
 #Guardar los resultados en un archivo Excel
-df.to_excel("farmacos_clusterizados_kmeans_con_F.xlsx", index=False)
+df.to_excel(RES / "farmacos_clusterizados_kmeans_CON_F.xlsx", index=False)
 
 #Visualizar distribución de los clusters
 fig, axes = plt.subplots(1, 4, figsize=(18, 5))
@@ -94,7 +100,6 @@ plt.show()
 
 
 
-'''
 import pandas as pd
 import numpy as np
 import matplotlib.pyplot as plt
@@ -103,7 +108,7 @@ from sklearn.metrics import silhouette_score, davies_bouldin_score
 from sklearn.decomposition import PCA
 
 #Cargar los datos preparados
-df = pd.read_excel("farmacos_preparadosCOMPROBACION.xlsx")
+df = pd.read_excel(DB / "farmacos_preparadosCOMPROBACION.xlsx")
 
 #Eliminar las columnas 'ChEMBL ID' y las columnas de indicaciones
 columns_to_drop = ['ChEMBL ID', 'Indicacion1', 'Indicacion2', 'Indicacion3', 'Indicacion4', 'Indicacion5', 'Indicacion6', 'Indicacion7', 'Fingerprint Vector']
@@ -133,7 +138,7 @@ for k in k_values:
     metrics[k] = {"Silhouette Score": silhouette, "Davies-Bouldin Score": davies_bouldin}
 
 #Guardar los resultados en un archivo Excel
-df.to_excel("farmacos_clusterizados_kmeans_sin_F.xlsx", index=False)
+df.to_excel(RES / "farmacos_clusterizados_kmeans_SIN_F.xlsx", index=False)
 
 #Visualizar distribución de los clusters
 fig, axes = plt.subplots(1, 4, figsize=(18, 5))
@@ -181,6 +186,5 @@ for i, k in enumerate(k_values):
 
 plt.tight_layout()
 plt.show()
-'''
 
 
