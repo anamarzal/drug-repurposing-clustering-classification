@@ -1,9 +1,0 @@
-# Versions with which the analysis in the article was re-run end to end
-pandas==3.0.5
-numpy==2.5.3
-scikit-learn==1.9.1
-matplotlib==3.11.2
-openpyxl==3.1.5
-joblib==1.6.0
-rdkit==2026.9.3    # only needed for preprocessing/05
-requests==2.34.2   # only needed for preprocessing/02
